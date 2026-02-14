@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: nutrition
+      POSTGRES_PASSWORD: "FIWrnzR8Sh2oCE8TVdz1CmGZJdMC__R0"
+    volumes:
+      - nutrition_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "AksXLXcXttarJSo8CBWQmHVceGX8tyBb"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: nutrition_test
+      POSTGRES_PASSWORD: "asQSxEBn7YcnIqbR7tNvNqTliidFEIlt"
+    volumes:
+      - nutrition_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "C4nXeMZGqx_JfgBRLdl6TxcBLNCluzZS"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  nutrition_data:
+  nutrition_test_data:
