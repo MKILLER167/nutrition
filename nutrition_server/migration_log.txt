@@ -1,0 +1,72 @@
+SERVERPOD version: 3.3.1, dart: 3.10.9 (stable) (Tue Feb 3 00:02:25 2026 -0800) on "windows_x64", time: 2026-02-15 00:41:14.954097Z
+runMode: development
+serverId: default
+role: monolith
+loggingMode: normal
+applyMigrations: true
+applyRepairMigration: false
+SERVERPOD initialized, time: 2026-02-15 00:41:15.015346Z
+Latest database migration already applied.
+2026-02-15 00:41:15.844369Z ERROR: Failed to bind socket, port 8081 may already be in use.
+2026-02-15 00:41:15.844369Z ERROR: SocketException: Failed to create server socket (OS Error: Only one usage of each socket address (protocol/network address/port) is normally permitted, errno = 10048), address = ::, port = 8081
+#0      _NativeSocket.bind (dart:io-patch/socket_patch.dart:1220:7)
+<asynchronous suspension>
+#1      _RawServerSocket.bind.<anonymous closure> (dart:io-patch/socket_patch.dart:2166:12)
+<asynchronous suspension>
+#2      _ServerSocket.bind.<anonymous closure> (dart:io-patch/socket_patch.dart:2489:12)
+<asynchronous suspension>
+#3      _HttpServer.bind.<anonymous closure> (dart:_http/http_impl.dart:3472:24)
+<asynchronous suspension>
+#4      bindHttpServer (package:relic_io/src/adapter/bind_http_server.dart:31:12)
+<asynchronous suspension>
+#5      IOAdapter.bind (package:relic_io/src/adapter/io_adapter.dart:53:7)
+<asynchronous suspension>
+#6      _RelicServer.mountAndStart (package:relic_core/src/relic_server.dart:67:16)
+<asynchronous suspension>
+#7      RelicApp._init (package:relic_core/src/router/relic_app.dart:108:5)
+<asynchronous suspension>
+#8      RelicApp.run (package:relic_core/src/router/relic_app.dart:95:5)
+<asynchronous suspension>
+#9      Server.start (package:serverpod/src/server/server.dart:169:22)
+<asynchronous suspension>
+#10     Serverpod._unguardedStart (package:serverpod/src/server/serverpod.dart:731:13)
+<asynchronous suspension>
+#11     Serverpod.start.<anonymous closure> (package:serverpod/src/server/serverpod.dart:658:9)
+<asynchronous suspension>
+#12     Serverpod.start (package:serverpod/src/server/serverpod.dart:657:7)
+<asynchronous suspension>
+#13     main (file:///C:/Users/CompuMarts/nutrition/nutrition_server/bin/main.dart:18:3)
+<asynchronous suspension>
+
+2026-02-15 00:41:15.845894Z ERROR: Failed to bind socket, port 8080 may already be in use.
+2026-02-15 00:41:15.845894Z ERROR: SocketException: Failed to create server socket (OS Error: Only one usage of each socket address (protocol/network address/port) is normally permitted, errno = 10048), address = ::, port = 8080
+#0      _NativeSocket.bind (dart:io-patch/socket_patch.dart:1220:7)
+<asynchronous suspension>
+#1      _RawServerSocket.bind.<anonymous closure> (dart:io-patch/socket_patch.dart:2166:12)
+<asynchronous suspension>
+#2      _ServerSocket.bind.<anonymous closure> (dart:io-patch/socket_patch.dart:2489:12)
+<asynchronous suspension>
+#3      _HttpServer.bind.<anonymous closure> (dart:_http/http_impl.dart:3472:24)
+<asynchronous suspension>
+#4      bindHttpServer (package:relic_io/src/adapter/bind_http_server.dart:31:12)
+<asynchronous suspension>
+#5      IOAdapter.bind (package:relic_io/src/adapter/io_adapter.dart:53:7)
+<asynchronous suspension>
+#6      _RelicServer.mountAndStart (package:relic_core/src/relic_server.dart:67:16)
+<asynchronous suspension>
+#7      RelicApp._init (package:relic_core/src/router/relic_app.dart:108:5)
+<asynchronous suspension>
+#8      RelicApp.run (package:relic_core/src/router/relic_app.dart:95:5)
+<asynchronous suspension>
+#9      Server.start (package:serverpod/src/server/server.dart:169:22)
+<asynchronous suspension>
+#10     Serverpod._unguardedStart (package:serverpod/src/server/serverpod.dart:738:25)
+<asynchronous suspension>
+#11     Serverpod.start.<anonymous closure> (package:serverpod/src/server/serverpod.dart:658:9)
+<asynchronous suspension>
+#12     Serverpod.start (package:serverpod/src/server/serverpod.dart:657:7)
+<asynchronous suspension>
+#13     main (file:///C:/Users/CompuMarts/nutrition/nutrition_server/bin/main.dart:18:3)
+<asynchronous suspension>
+
+Failed to start the Serverpod servers, see logs for details.

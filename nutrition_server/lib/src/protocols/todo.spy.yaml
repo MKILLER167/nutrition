@@ -1,0 +1,36 @@
+class: Todo
+table: todo
+fields:
+  id: int?,     # Auto-increment primary key
+  title: String
+  description: String?            # Optional longer description
+  completed: bool
+  isStarred: bool?
+  
+  # Dates & Times
+  createdAt: DateTime?,   # When was it created?
+  updatedAt: DateTime?,       # When was it last updated?
+  dueDate: DateTime?              # Deadline
+  completedAt: DateTime?          # When was it completed?
+  
+  # Organization
+  priority: int?,           # 1=Low, 2=Medium, 3=High
+  category: String?               # Work, Personal, Shopping, etc.
+  tags: List<String>?             # Multiple tags like ["urgent", "home"]
+  
+  # User relationship
+  userId: int?,           # Which user owns this todo?
+  
+  # Additional features
+  color: String?                  # Color code like "#FF5733"
+  reminder: DateTime?             # Set reminder time
+  position: int?,           # For custom ordering/sorting
+  
+indexes:
+  # Make searching faster
+  userId_idx:
+    fields: userId
+  dueDate_idx:
+    fields: dueDate
+  completed_idx:
+    fields: completed
